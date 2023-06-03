@@ -4,20 +4,20 @@ What is Canary deployment ?
 
 `Deploying App Version 1 `
 
-Create Launch configuration (app-version1-lc)
-Create Auto Scaling Group (app-version1-asg)
-Create Target group (app-version1-tg)
-Attach Auto Scaling Group to Target Group
-Create Application Load balancer (app-alb)
-Forwarding traffic to target group using ALB rules
+* Create Launch configuration (app-version1-lc)
+* Create Auto Scaling Group (app-version1-asg)
+* Create Target group (app-version1-tg)
+* Attach Auto Scaling Group to Target Group
+* Create Application Load balancer (app-alb)
+* Forwarding traffic to target group using ALB rules
 
 `Deploying App Version 2`
 
-Rolling out App's New version. Application with new features has to be deployed in another target groups
-Create Launch configuration (app-version2-lc)
-Create Auto Scaling Group (app-version2-asg)
-Create Target group (app-version2-tg)
-Attach Auto Scaling Group to Target Group
-Forwarding % of traffic to new target group using ALB rules
+* Rolling out App's New version. Application with new features has to be deployed in another target groups
+* Create Launch configuration (app-version2-lc)
+* Create Auto Scaling Group (app-version2-asg)
+* Create Target group (app-version2-tg)
+* Attach Auto Scaling Group to Target Group
+* Forwarding % of traffic to new target group using ALB rules
 
-Enabling group level stickiness
+`Enabling group level stickiness`
