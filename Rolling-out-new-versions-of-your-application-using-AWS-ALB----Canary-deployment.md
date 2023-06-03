@@ -2,6 +2,8 @@ In this section, we will learn how to deploy new releases/updates of your applic
 
 What is Canary deployment ?
 
+The slow rollout of a new version of an existing application. Allowing the small percentage of users to have access on new version while major users will have access on the current running version. Metrics could be used to measure the success of new version deployment. 
+
 `Deploying App Version 1 `
 
 * Create Launch configuration (app-version1-lc)
