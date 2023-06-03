@@ -1,0 +1,1 @@
+In this section, we will learn how to deploy new releases/updates of your application without affecting the performance ensuring high availability and reliability. 
