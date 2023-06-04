@@ -227,3 +227,33 @@ Point my domain to ALB endpoint in route 53
 
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/190b9a67-1377-4651-8841-e096fc786cbe)
+
+`Deploying App Version 2`
+
+Rolling out App's New version. Application with new features has to be deployed in another target groups
+
+# Create Launch configuration (app-version2-lc)
+
+![image](https://github.com/chandika-git/test1/assets/97661137/3c78fd29-faa1-4580-aff2-ced41be60ee9)
+![image](https://github.com/chandika-git/test1/assets/97661137/2284e17e-8144-439e-bd39-4be9f1a56577)
+![image](https://github.com/chandika-git/test1/assets/97661137/8bfca91b-5ea2-4930-a836-a133710e7e45)
+
+![image](https://github.com/chandika-git/test1/assets/97661137/6598d842-16ec-4d48-b79a-48b67b827cc7)
+![image](https://github.com/chandika-git/test1/assets/97661137/d4c5aff8-f809-49ac-9836-1ed4eaa9e7d1)
+![image](https://github.com/chandika-git/test1/assets/97661137/4a0a1c1c-156c-48e0-9519-210027903ea6)
+![image](https://github.com/chandika-git/test1/assets/97661137/b3190cfb-6264-4e03-a600-1129703ad0ce)
+![image](https://github.com/chandika-git/test1/assets/97661137/149ac03c-4183-4e7b-b769-2f0eb6b071b1)
+![image](https://github.com/chandika-git/test1/assets/97661137/07698431-ac7e-40b9-8632-3469bef0f29c)
+![image](https://github.com/chandika-git/test1/assets/97661137/25a41ecd-cd04-40f0-bb8b-86b291a44c85)
+
+
+# Create Auto Scaling Group (app-version2-asg)
+
+
+# Create Target group (app-version2-tg)
+
+
+# Attach Auto Scaling Group to Target Group
+
+
+# Forwarding % of traffic to new target group using ALB rules
