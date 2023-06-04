@@ -128,6 +128,20 @@ EC2 >> Auto Scaling groups >> Create Auto Scaling group
 
 # Create Target group (app-version1-tg)
 
+![image](https://github.com/chandika-git/test1/assets/97661137/032cea4e-b991-4501-8e37-966546e759d7)
+
+![image](https://github.com/chandika-git/test1/assets/97661137/ce7af5c5-b6ad-4e1b-9a61-85a1df794da3)
+
+
+![image](https://github.com/chandika-git/test1/assets/97661137/15915bdf-9db3-435a-bc8c-c28bb3657a89)
+
+![image](https://github.com/chandika-git/test1/assets/97661137/776ad5fd-ad02-4527-b83c-37281ba94da7)
+
+![image](https://github.com/chandika-git/test1/assets/97661137/3649dc50-7ae6-4c5b-aade-727467724a09)
+
+![image](https://github.com/chandika-git/test1/assets/97661137/437b0302-9ee8-48b2-b44e-9494fdd1aa8b)
+
+![image](https://github.com/chandika-git/test1/assets/97661137/67018803-b7c0-4e36-8002-b11e4bbb43c0)
 
 
 # Attach Auto Scaling Group to Target Group
