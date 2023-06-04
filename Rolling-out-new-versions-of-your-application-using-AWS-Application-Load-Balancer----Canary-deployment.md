@@ -71,7 +71,7 @@ Launch configuration Name : app-version1-lc
 AMI : ami-0xxxxxxx (You can get Amazon Linux ID from EC2 Instance Launch Panel)
 
 
-Instance type : 
+Instance type : t2.micro
 
 
 
@@ -98,13 +98,36 @@ Instance type :
 ![image](https://github.com/chandika-git/test1/assets/97661137/8667bcd3-6c5a-45c5-b7a9-f9fa5ed35860)
 
 
-Note : Launch configuration has become a deprecated one, hence AWS suggest to use Launch template instead.
+Note : Launch configuration is deprecated, hence AWS suggest to use Launch template instead.
 
 
 # Create Auto Scaling Group (app-version1-asg)
 
 
+EC2 >> Auto Scaling groups >> Create Auto Scaling group
+
+![image](https://github.com/chandika-git/test1/assets/97661137/cae584e2-574f-4ca8-9a1f-6d4d0fe3a64b)
+
+![image](https://github.com/chandika-git/test1/assets/97661137/4f1ba3bb-180b-487d-af92-3e3c6480979f)
+
+
+![image](https://github.com/chandika-git/test1/assets/97661137/f862da62-d72c-4115-a458-7642e339ef06)
+
+![image](https://github.com/chandika-git/test1/assets/97661137/ecf7a1cb-1812-45b4-b13d-43336df406e4)
+
+![image](https://github.com/chandika-git/test1/assets/97661137/6203e83e-fe33-410e-afb7-e9bc5dfc3805)
+
+![image](https://github.com/chandika-git/test1/assets/97661137/d938d417-0d8f-48e5-b2d3-8b005d77b13b)
+
+
+![image](https://github.com/chandika-git/test1/assets/97661137/31ad07df-263f-4dba-affd-739d432917b4)
+
+![image](https://github.com/chandika-git/test1/assets/97661137/85d1871c-ac24-495d-88b1-68cf8fda1dc8)
+
+
+
 # Create Target group (app-version1-tg)
+
 
 
 # Attach Auto Scaling Group to Target Group
