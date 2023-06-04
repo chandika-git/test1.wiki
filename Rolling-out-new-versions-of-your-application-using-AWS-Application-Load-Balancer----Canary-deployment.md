@@ -1,6 +1,6 @@
 In this section, we will learn how to deploy new releases/updates of your application without affecting the performance ensuring high availability and reliability. We will leverage the features of Application Load balancer to implement canary deployment.
 
-### What is Canary deployment ?
+# What is Canary deployment ?
 
 Canary release is a technique to reduce the risk of introducing a new software version in production by slowly rolling out the change to a small subset of users before rolling it out to the entire infrastructure and making it available to everybody.
 
@@ -60,9 +60,9 @@ _Auto scaling group_ is used to automatically provision new instances so as to h
 _Launch configuration_ is a template contains the configuration and specification of an instance which Auto scaling group use to provision new instances
 
 
-### Let's first look at the deployment of version1 of the App under an Application Load balancer
+Let's first look at the deployment of version1 of the App under an Application Load balancer
 
-# Create Launch configuration (app-version1-lc)
+# Step 1 : Create Launch configuration (app-version1-lc)
 
 EC2 >> Auto Scaling groups >> Create Auto Scaling group
 
@@ -70,10 +70,21 @@ Launch configuration Name : app-version1-lc
 
 AMI : ami-0xxxxxxx (You can get Amazon Linux ID from EC2 Instance Launch Panel)
 
-
 Instance type : t2.micro
 
+Storage(volumes) : By default, 8GB Root volume is attached for t2.micro class
 
+Security groups : Select from existing security groups. If you don't have any existing security groups, you can create a new one using "create a new security group"
+
+Key pair (login)
+
+Key pair options >> choose an existing key pair
+
+Existing key pair >> Select the keypair which you have already created and having the private key of the same in your local
+
+Enable "I acknowledge that I have access to the selected private key file (devops.pem), and that without this file, I won't be able to log into my instance."
+
+Click on Create launch configuration
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/20b23d02-ebdb-48de-a187-514164c7bd2f)
 
@@ -103,8 +114,63 @@ Note : Launch configuration is deprecated, hence AWS suggest to use Launch templ
 
 # Create Auto Scaling Group (app-version1-asg)
 
+To create AutoScalingGroup,
 
-EC2 >> Auto Scaling groups >> Create Auto Scaling group
+In the EC2 console, click on EC2 >> Auto Scaling groups >> Create Auto Scaling group
+
+Enter the Name of Auto Scaling group
+
+Click on Switch to Launch configuration
+
+Select the launch configuration in the drop down as "app-version1-lc" >> click Next
+
+Choose instance launch options
+
+Select the default VPC
+
+Availability Zones and subnets
+
+Select the subnets in which ASG can create the instances
+
+Configure advanced options
+
+Load balancing >> No load balancer
+
+Health check grace period - 120 Sec
+
+Click next
+
+Configure group size and scaling policies
+
+Min, Max, Desired capacity - 2 
+
+Scaling policies
+
+Dynamic scaling policy - dynamically resize your Auto Scaling group to meet changes in demand
+
+As of now, choosing None to use static scaling policy
+
+Add notifications
+
+Click next
+
+Add tags
+
+Enter the name and value as tags to add to the new instances that the AutoScalingGroup creates so that we can understand the instances which are created by the AutoScalingGroup
+
+Key : Name, Value : version1
+
+Review
+
+In this page, we can review the AutoscalingGroup configuration and if any section need to be modified, click on edit option on the same section to make changes
+
+Click on "Create Auto Scaling Group"
+
+Now we can see the AutoScalingGroup is created.
+
+Any changes to the AutoScalingGroup can be done using Edit option. Details section explains the capacity details of AutoScalingGroup
+
+Instance management section shows the instances that are managed by the AutoScalingGroup
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/cae584e2-574f-4ca8-9a1f-6d4d0fe3a64b)
 
@@ -128,6 +194,40 @@ EC2 >> Auto Scaling groups >> Create Auto Scaling group
 
 # Create Target group (app-version1-tg)
 
+A Target group tells a load balancer where to direct traffic to : EC2 instances, fixed IP addresses; or AWS Lambda functions, amongst others.
+
+In the EC2 management console, Click on Target Group under Load Balancing : Click on Create Target Group
+
+Choose a target type : Instances
+
+Provide the Target group name : app-version1-tg
+
+Protocol : HTTP
+Port : By default, a load balancer routes requests to its targets using the protocol and port number that you specified when you created the target group. Instance Port : 80
+
+Health checks : The associated load balancer periodically sends requests, per the settings provided, to the registered targets to test their status
+
+Health check protocol : HTTP
+Health check path : /index.php
+
+Advanced health check settings
+
+Healthy threshold : 2
+
+It is the number of consecutive health checks successes required before considering an unhealthy target healthy
+
+Unhealthy threshold : 2 It is the number of consecutive health check failures required before considering a target unhealthy.
+
+Timeout : 5 seconds It is the amount of time, in seconds, during which no response means a failed health check.
+
+Interval : 30 seconds It is the approximate amount of time between health checks of an individual target
+
+Success codes :200 The HTTP codes to use when checking for a successful response from a target. You can specify multiple values (for example, "200,202") or a range of values (for example, "200-299").
+
+Register targets : Do not select any specific instance as targets. Why registering instances as targets is not recommended is, when that particular instance is down ASG will create new instance following the health check failed situation. But the new instance which is replaced by the ASG would need to be manually registered to the target group. Hence, We will attach auto scaling group to target group so that the instances created by the ASG would automatically act as targets for the load balancer. 
+
+Click on Create Target Group. A Target Group with name "app-version1-tg" will be created.
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/032cea4e-b991-4501-8e37-966546e759d7)
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/ce7af5c5-b6ad-4e1b-9a61-85a1df794da3)
@@ -146,6 +246,12 @@ EC2 >> Auto Scaling groups >> Create Auto Scaling group
 
 # Attach Auto Scaling Group to Target Group
 
+In the EC2 management console, Click on Auto scaling Group. Select the Auto scaling Group "app-version1-asg" >> Edit
+
+Under Load balancing option, select "Application, Network or Gateway Load Balancer target groups" and select the Target group we created "app-version1-tg" and click on update.
+
+Now the Instances created by the Auto scaling Group are added to the Target Group.
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/494aa309-5ec4-4938-bcae-91e19497f6e9)
 
 
@@ -157,6 +263,26 @@ EC2 >> Auto Scaling groups >> Create Auto Scaling group
 
 
 # Create Application Load balancer (app-alb)
+ 
+In the EC2 management console, Click on Load Balancer >> Create Load Balancer >> Application Load Balancer >> Create
+
+Load balancer name : app-alb
+
+Network mapping : Select at least two Availability Zones and one subnet per zone. The load balancer routes traffic to targets in these Availability Zones only. Availability Zones that are not supported by the load balancer or the VPC are not available for selection.
+
+Security Group : Select an existing security group : freedom
+
+Listeners and routing :
+
+Application load balancer endpoint would work on this particular listener protocol and port number only.  Application load balancer wont support any other protocol and port other than what is defined as listener.
+
+If a request comes with https protocol for 443 port, the default Action we select as Forward to the Target Group we created app-version1-tg which means HTTP requests that comes to the load balancer, would be forwarded to the underlying target group.
+
+Using AWS Certificate Manager (ACM) we can provision and manage SSL/TLS certificates for your AWS based websites and applications. 
+
+Since ALB is configured to listen on HTTPS port only, We are loading the certificate created for chandika.tech domain from ACM. This certificate will automatically be added to the listener certificate list.
+
+Now Click on Create Load Balancer.
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/ec801bcc-5bbb-4b9f-8c48-4fc5ee00bdb2)
 
@@ -179,6 +305,8 @@ EC2 >> Auto Scaling groups >> Create Auto Scaling group
 ![image](https://github.com/chandika-git/test1/assets/97661137/a78c2283-2386-4916-8e97-97f1d84ddb99)
 
 Add HTTP listener to redirect to HTTPS
+
+
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/761a42a3-8996-4925-85b6-d64d8854bd24)
 
