@@ -146,8 +146,84 @@ EC2 >> Auto Scaling groups >> Create Auto Scaling group
 
 # Attach Auto Scaling Group to Target Group
 
+![image](https://github.com/chandika-git/test1/assets/97661137/494aa309-5ec4-4938-bcae-91e19497f6e9)
+
+
+![image](https://github.com/chandika-git/test1/assets/97661137/6c1c88ce-282b-488a-abc8-ed43958d6211)
+
+![image](https://github.com/chandika-git/test1/assets/97661137/ad1addef-bb50-4647-9df6-27938893c02e)
+
+![image](https://github.com/chandika-git/test1/assets/97661137/7bce6bc4-bee7-43f3-a276-47a584f2e080)
+
 
 # Create Application Load balancer (app-alb)
 
+![image](https://github.com/chandika-git/test1/assets/97661137/ec801bcc-5bbb-4b9f-8c48-4fc5ee00bdb2)
 
-# Forwarding traffic to target group using ALB rules
+![image](https://github.com/chandika-git/test1/assets/97661137/d34afbda-5ba2-4a80-a201-f7d40ef0df44)
+
+![image](https://github.com/chandika-git/test1/assets/97661137/9308c1b7-57b6-4629-af2e-52677778aab8)
+
+
+![image](https://github.com/chandika-git/test1/assets/97661137/ce9d0787-e163-438d-bad5-213370d916f2)
+
+![image](https://github.com/chandika-git/test1/assets/97661137/1f6853a0-5e63-4715-88ff-c9d70f0a618e)
+
+
+![image](https://github.com/chandika-git/test1/assets/97661137/72c3cdf6-6eba-4e43-b252-dec68b9ba6cf)
+
+
+![image](https://github.com/chandika-git/test1/assets/97661137/63c4a693-263d-42b9-a85d-5dd307ae8d75)
+
+
+![image](https://github.com/chandika-git/test1/assets/97661137/a78c2283-2386-4916-8e97-97f1d84ddb99)
+
+Add HTTP listener to redirect to HTTPS
+
+![image](https://github.com/chandika-git/test1/assets/97661137/761a42a3-8996-4925-85b6-d64d8854bd24)
+
+![image](https://github.com/chandika-git/test1/assets/97661137/84502a2a-ee7c-468f-841b-75e58984d0ee)
+
+![image](https://github.com/chandika-git/test1/assets/97661137/31cd8709-86a6-4d8e-b22a-85e883c46288)
+
+![image](https://github.com/chandika-git/test1/assets/97661137/28bf4dcc-fc80-4eaa-bbb5-ddfcd5cc4e97)
+
+Point my domain to ALB endpoint in route 53
+
+![image](https://github.com/chandika-git/test1/assets/97661137/0b16ee5c-3b2c-4914-82da-02ef205a213e)
+![image](https://github.com/chandika-git/test1/assets/97661137/0822612a-8f6b-4fa2-a7da-ca0e06cad3a7)
+![image](https://github.com/chandika-git/test1/assets/97661137/0db8327a-3f10-4722-93a6-cb0f1cc01584)
+![image](https://github.com/chandika-git/test1/assets/97661137/40d6faca-692e-4a78-bc9c-8b9edf11c396)
+![image](https://github.com/chandika-git/test1/assets/97661137/af1ff66b-0ce4-4f5a-b04a-c6aa2f6d23a8)
+
+
+
+
+# Forwarding traffic to target group 1 (app-version1-tg) using ALB rules
+
+![image](https://github.com/chandika-git/test1/assets/97661137/210b817e-4902-4efd-a3ed-d71576813070)
+
+![image](https://github.com/chandika-git/test1/assets/97661137/e3c1273a-9e2f-4ba6-9d35-2413d700c3d4)
+
+![image](https://github.com/chandika-git/test1/assets/97661137/ef8cd75d-e1bd-4fc5-aa3c-dc0c505cd028)
+
+![image](https://github.com/chandika-git/test1/assets/97661137/6cef1c29-77eb-4d1e-8ca3-927731874ffd)
+
+![image](https://github.com/chandika-git/test1/assets/97661137/9aaa8aa7-45ee-45cb-b3e5-70cf44b7ed5e)
+
+![image](https://github.com/chandika-git/test1/assets/97661137/f66fb518-db38-423d-9169-8e7957561c00)
+
+![image](https://github.com/chandika-git/test1/assets/97661137/985eac7b-0c9e-49fb-a7bf-3a4c6d45ae93)
+
+![image](https://github.com/chandika-git/test1/assets/97661137/cb61e200-633f-4d35-8f42-99edd689128e)
+
+
+![image](https://github.com/chandika-git/test1/assets/97661137/92977c91-754b-4a00-a980-f1c08848d008)
+![image](https://github.com/chandika-git/test1/assets/97661137/ca904d83-7a7f-4c29-8a74-36ef876188e3)
+![image](https://github.com/chandika-git/test1/assets/97661137/8efdecd4-0237-4724-8ad3-ebe225be9825)
+
+![image](https://github.com/chandika-git/test1/assets/97661137/d48885ab-7481-4f1c-9985-d7cf1ad05fd3)
+
+
+
+![image](https://github.com/chandika-git/test1/assets/97661137/190b9a67-1377-4651-8841-e096fc786cbe)
