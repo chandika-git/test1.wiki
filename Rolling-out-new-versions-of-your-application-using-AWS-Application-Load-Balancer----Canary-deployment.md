@@ -304,6 +304,9 @@ Now Click on Create Load Balancer.
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/a78c2283-2386-4916-8e97-97f1d84ddb99)
 
+
+
+
 ## Step 5(1) : Add HTTP listener to redirect to HTTPS
 
 Another listener for HTTP(80) is added to ensure the requests that comes with HTTP protocol are also served properly.
@@ -394,74 +397,270 @@ Default rule was successfully updated.
 
 # Step 7 : Pointing my domain "shopping.chandika.tech" to ALB endpoint in route 53
 
+Navigate to **Route 53** Dashboard >> Click on **Hosted Zone**
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/0b16ee5c-3b2c-4914-82da-02ef205a213e)
+
+Click on the Domain's zone (chandika.tech)
+Click on **Create record**
 ![image](https://github.com/chandika-git/test1/assets/97661137/0822612a-8f6b-4fa2-a7da-ca0e06cad3a7)
 ![image](https://github.com/chandika-git/test1/assets/97661137/0db8327a-3f10-4722-93a6-cb0f1cc01584)
+
+**Record name** : shopping
+Enable : **Alias**
+Route traffic to : Alias to Application and Classic Load Balancer 
+Choose Region : Asia Pacific Mumbai [ap-south-1] 
+Choose Load Balancer : dualstack.Shopping-app-xxxxx.ap-south-1.elb.amazonaws.com 
+Click on Create.
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/40d6faca-692e-4a78-bc9c-8b9edf11c396)
 ![image](https://github.com/chandika-git/test1/assets/97661137/af1ff66b-0ce4-4f5a-b04a-c6aa2f6d23a8)
 
+Calling https://shopping.chandika.tech is working fine
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/190b9a67-1377-4651-8841-e096fc786cbe)
+
 
 `Deploying App Version 2`
 
 Rolling out App's New version. Application with new features has to be deployed in another target groups
 
-# Create Launch configuration (app-version2-lc)
+# Step : 8 Create Launch configuration (app-version2-lc)
+
+**EC2 >> Auto Scaling groups >> Create Auto Scaling group **
+
+Click on **Create a Launch configuration**
+
+**Launch configuration Name** : app-version2-lc
+
+AMI : ami-0xxxxxxx (You can get Amazon Linux ID from EC2 Instance Launch Panel)
+
+Instance type : t2.micro
+
+
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/3c78fd29-faa1-4580-aff2-ced41be60ee9)
 ![image](https://github.com/chandika-git/test1/assets/97661137/2284e17e-8144-439e-bd39-4be9f1a56577)
 ![image](https://github.com/chandika-git/test1/assets/97661137/8bfca91b-5ea2-4930-a836-a133710e7e45)
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/6598d842-16ec-4d48-b79a-48b67b827cc7)
+
+Advanced configuration >> Advanced details >> Userdata : Enter the set of commands that has to be executed automatically after the instance is provisioned
+
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/d4c5aff8-f809-49ac-9836-1ed4eaa9e7d1)
 ![image](https://github.com/chandika-git/test1/assets/97661137/4a0a1c1c-156c-48e0-9519-210027903ea6)
+
+Storage(volumes) : By default, 8GB Root volume is attached for t2.micro class
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/b3190cfb-6264-4e03-a600-1129703ad0ce)
+
+Security groups : Select from existing security groups. If you don't have any existing security groups, you can create a new one using "create a new security group"
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/149ac03c-4183-4e7b-b769-2f0eb6b071b1)
+
+
+Key pair options >> choose an existing key pair
+
+Existing key pair >> Select the keypair which you have already created and having the private key of the same in your local
+
+Enable "I acknowledge that I have access to the selected private key file (devops.pem), and that without this file, I won't be able to log into my instance."
+
+Click on Create launch configuration
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/07698431-ac7e-40b9-8632-3469bef0f29c)
+
+We can see 2 launch configuration, One is for version1 and another is for version2.
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/25a41ecd-cd04-40f0-bb8b-86b291a44c85)
 
 
-# Create Auto Scaling Group (app-version2-asg)
+# Step 9 : Create Auto Scaling Group (app-version2-asg)
+
+To create AutoScalingGroup,
+
+In the EC2 console, click on EC2 >> Auto Scaling groups >> Create Auto Scaling group
+
+Name of Auto Scaling group : app-version2-asg
+
+Click on Switch to Launch configuration
+
+Select the launch configuration in the drop down as "app-version1-lc" >> click Next
+
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/9b175371-a697-4f94-bf0b-218f9194170a)
 ![image](https://github.com/chandika-git/test1/assets/97661137/bf4bce0a-69c2-4931-a6c9-f73bbef7ff7f)
+
+Choose instance launch options >> Select the default VPC
+
+Availability Zones and subnets : Select the subnets in which ASG provision the instances
+
+Configure advanced options >> Load balancing >> No load balancer
+
+Health check grace period - 120 Sec
+
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/d306785c-5df2-4c62-ad27-a68fbb6dee47)
+
+
+Configure group size and scaling policies
+
+Min, Max, Desired capacity - 2 
+
+Scaling policies
+
+Dynamic scaling policy - dynamically resize your Auto Scaling group to meet changes in demand
+
+As of now, choosing None to use static scaling policy
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/ece7a314-2ab4-4863-a0dc-3af3fd7c3316)
+
+
+Add tags
+
+Enter the name and value as tags to add to the new instances that the AutoScalingGroup creates so that we can understand the instances which are created by the AutoScalingGroup
+
+Key : Name, Value : version1
+
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/1f68a588-1eeb-4c27-986c-2c3dc8d1011d)
+
+Review
+
+In this page, we can review the AutoscalingGroup configuration and if any section need to be modified, click on edit option on the same section to make changes
+
+Click on "Create Auto Scaling Group"
+
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/3c896f5d-841c-41ca-ae32-fe48f78b9004)
 ![image](https://github.com/chandika-git/test1/assets/97661137/7e6efa51-5928-4c04-9e5f-e0b0c2f5ac5b)
 
+Now we can see the AutoScalingGroup is created.
 
-# Create Target group (app-version2-tg)
+Any changes to the AutoScalingGroup can be done using Edit option. Details section explains the capacity details of AutoScalingGroup
+
+Instance management section shows the instances that are managed by the Auto Scaling Group
+
+# Step 10 : Create Target group (app-version2-tg)
+
+A Target group tells a load balancer where to direct traffic to : EC2 instances, fixed IP addresses; or AWS Lambda functions, amongst others.
+
+In the EC2 management console, Click on Target Group under Load Balancing : Click on Create Target Group
+
+Choose a target type : Instances
+
+
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/e3345cbe-b0cf-46a8-a8d1-51fa9255f39e)
 ![image](https://github.com/chandika-git/test1/assets/97661137/59913ee2-b1c4-4f49-bb35-ec69e6de13ec)
+
+Provide the Target group name : app-version1-tg
+Protocol : HTTP
+Port : By default, a load balancer routes requests to its targets using the protocol and port number that you specified when you created the target group. Instance Port : 80
+
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/a28bdd17-4a97-4151-bc86-1030dfee5ce0)
+
+
+**Health checks** : The associated load balancer periodically sends requests, per the settings provided, to the registered targets to test their status
+
+Health check protocol : HTTP
+Health check path : /index.php
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/2f9d7b50-f31f-4946-809c-6ed1e78aa836)
+
+
+**Advanced health check settings**
+
+Healthy threshold : 2
+
+It is the number of consecutive health checks successes required before considering an unhealthy target healthy
+
+Unhealthy threshold : 2 It is the number of consecutive health check failures required before considering a target unhealthy.
+
+Timeout : 5 seconds It is the amount of time, in seconds, during which no response means a failed health check.
+
+Interval : 30 seconds It is the approximate amount of time between health checks of an individual target
+
+Success codes :200 The HTTP codes to use when checking for a successful response from a target. You can specify multiple values (for example, "200,202") or a range of values (for example, "200-299").
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/48b39b2e-b9d7-47f9-9a73-d21577ec7c1f)
+
+
+
+**Register targets** : Do not select any specific instance as targets. Why registering instances as targets is not recommended is, when that particular instance is down ASG will create new instance following the health check failed situation. But the new instance which is replaced by the ASG would need to be manually registered to the target group. Hence, We will attach auto scaling group to target group so that the instances created by the ASG would automatically act as targets for the load balancer. 
+
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/4cee15ca-25d1-42f6-aa46-9946530834ea)
+
+Click on Create Target Group. A Target Group with name "app-version2-tg" will be created. Select the target group "app-version2-tg" from the list, you can see no targets under "Registered targets"
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/4fac50ae-58de-4894-8669-b1f3a2a2b870)
 
 
 
 
-# Attach Auto Scaling Group to Target Group
+# Step 11 : Attach Auto Scaling Group to Target Group
+
+In the EC2 management console, Click on Auto scaling Group. Select the Auto scaling Group "app-version1-asg" >> Edit
+
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/07c3ade1-437d-4e92-bbf4-8e9b224c1151)
+
+
+Under Load balancing option, select "Application, Network or Gateway Load Balancer target groups" and select the Target group we created "app-version2-tg" and click on update.
+
+
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/4e6d7fca-5e15-4d7e-8415-a19de2907cdd)
+
+Under Tags, Key : Name, Value : version2 - So that the instances created by  the asg have the name tag "version2" to identify them easily
+We can also add additional tags such as project : projectname, Env : Dev/prod etc
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/5142ac0f-ca62-4bde-8db5-cd15ba37c69f)
+
+The instances of the auto scaling group are attached to the target group now. 
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/d27727d7-374d-45dd-b7fb-c59bda52524f)
 
 
-# Forwarding % of traffic to new target group using ALB rules
+# Step 12 : Forwarding % of traffic to version2 target group "app-version2-tg" using ALB rules
+
+EC2 console >> Load Balancers >> Click on app-alb
+
+Under Listener tab >> Choose HTTPS:443 listener >> Actions >> Manage rules
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/13b36808-01e6-4cc1-be7e-77afc584c5b0)
+
+Click on edit (pencil icon) option  >> Edit the rule number 1 where IF = Host is shopping.chandika.tech
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/e06a7810-a238-4da9-9305-78afdee3f510)
+
+Click on Edit of Forward to  where IF = Host is shopping.chandika.tech
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/eac41343-1faa-4c75-b7d1-2dbeb99a77f0)
+
+Select a second target group from the dropdown >> Choose app-version2-tg 
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/e50c48ba-83b6-401f-a723-1dbae5e5ac2f)
+
+Enter the weightage in the small box next to target group box 
+app-version1-tg : 9 (90%)
+app-version2-tg : 1 (10%)
+
+This allows the ALB to forward 90% of the traffic to app-version1-tg target group and 10% of the traffic to  app-version2-tg target group.
+
+Click the tick to save the rule
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/2d80b732-1fd9-4799-a8c3-3118f0488b39)
+
+The website/application shopping.chandika.tech is served mostly by app-version1-tg target group and few times by app-version2-tg target group as in the screenshot
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/9632558d-1345-4220-8822-2ef2d489b3e3)
 ![image](https://github.com/chandika-git/test1/assets/97661137/2f6a9f82-d07d-4840-882a-742f5935175d)
+
+
+All other requests having host header other than shopping.chandika.tech are served with "Site Not Found" fixed response.
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/c8cf2199-f790-4af2-9924-503ad9fce8d7)
 ![image](https://github.com/chandika-git/test1/assets/97661137/5b22174b-c3bb-427f-b9ef-d93ef263418a)
