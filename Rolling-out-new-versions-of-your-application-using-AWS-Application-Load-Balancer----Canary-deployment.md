@@ -289,4 +289,14 @@ Rolling out App's New version. Application with new features has to be deployed 
 ![image](https://github.com/chandika-git/test1/assets/97661137/9632558d-1345-4220-8822-2ef2d489b3e3)
 ![image](https://github.com/chandika-git/test1/assets/97661137/2f6a9f82-d07d-4840-882a-742f5935175d)
 
+![image](https://github.com/chandika-git/test1/assets/97661137/c8cf2199-f790-4af2-9924-503ad9fce8d7)
+![image](https://github.com/chandika-git/test1/assets/97661137/5b22174b-c3bb-427f-b9ef-d93ef263418a)
+![image](https://github.com/chandika-git/test1/assets/97661137/153478eb-37c5-4555-833e-9e97eee662d6)
+
+
 Enabling group level stickiness
+
+![image](https://github.com/chandika-git/test1/assets/97661137/325c3f35-4543-4c12-9a51-a6cdbd2f2fda)
+![image](https://github.com/chandika-git/test1/assets/97661137/5d3d303a-3c50-4e89-9279-3368396eaab4)
+![image](https://github.com/chandika-git/test1/assets/97661137/c6a39af0-3727-410c-80fd-552a3ef0c9df)
+![image](https://github.com/chandika-git/test1/assets/97661137/83d24d3a-3d3f-494b-9fbd-a478c91742b8)
