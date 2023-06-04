@@ -249,11 +249,42 @@ Rolling out App's New version. Application with new features has to be deployed 
 
 # Create Auto Scaling Group (app-version2-asg)
 
+![image](https://github.com/chandika-git/test1/assets/97661137/9b175371-a697-4f94-bf0b-218f9194170a)
+![image](https://github.com/chandika-git/test1/assets/97661137/bf4bce0a-69c2-4931-a6c9-f73bbef7ff7f)
+![image](https://github.com/chandika-git/test1/assets/97661137/d306785c-5df2-4c62-ad27-a68fbb6dee47)
+![image](https://github.com/chandika-git/test1/assets/97661137/ece7a314-2ab4-4863-a0dc-3af3fd7c3316)
+![image](https://github.com/chandika-git/test1/assets/97661137/1f68a588-1eeb-4c27-986c-2c3dc8d1011d)
+![image](https://github.com/chandika-git/test1/assets/97661137/3c896f5d-841c-41ca-ae32-fe48f78b9004)
+![image](https://github.com/chandika-git/test1/assets/97661137/7e6efa51-5928-4c04-9e5f-e0b0c2f5ac5b)
+
 
 # Create Target group (app-version2-tg)
+
+![image](https://github.com/chandika-git/test1/assets/97661137/e3345cbe-b0cf-46a8-a8d1-51fa9255f39e)
+![image](https://github.com/chandika-git/test1/assets/97661137/59913ee2-b1c4-4f49-bb35-ec69e6de13ec)
+![image](https://github.com/chandika-git/test1/assets/97661137/a28bdd17-4a97-4151-bc86-1030dfee5ce0)
+![image](https://github.com/chandika-git/test1/assets/97661137/2f9d7b50-f31f-4946-809c-6ed1e78aa836)
+![image](https://github.com/chandika-git/test1/assets/97661137/48b39b2e-b9d7-47f9-9a73-d21577ec7c1f)
+![image](https://github.com/chandika-git/test1/assets/97661137/4cee15ca-25d1-42f6-aa46-9946530834ea)
+![image](https://github.com/chandika-git/test1/assets/97661137/4fac50ae-58de-4894-8669-b1f3a2a2b870)
+
+
 
 
 # Attach Auto Scaling Group to Target Group
 
+![image](https://github.com/chandika-git/test1/assets/97661137/07c3ade1-437d-4e92-bbf4-8e9b224c1151)
+![image](https://github.com/chandika-git/test1/assets/97661137/4e6d7fca-5e15-4d7e-8415-a19de2907cdd)
+![image](https://github.com/chandika-git/test1/assets/97661137/5142ac0f-ca62-4bde-8db5-cd15ba37c69f)
+![image](https://github.com/chandika-git/test1/assets/97661137/d27727d7-374d-45dd-b7fb-c59bda52524f)
+
 
 # Forwarding % of traffic to new target group using ALB rules
+
+![image](https://github.com/chandika-git/test1/assets/97661137/13b36808-01e6-4cc1-be7e-77afc584c5b0)
+![image](https://github.com/chandika-git/test1/assets/97661137/e06a7810-a238-4da9-9305-78afdee3f510)
+![image](https://github.com/chandika-git/test1/assets/97661137/eac41343-1faa-4c75-b7d1-2dbeb99a77f0)
+![image](https://github.com/chandika-git/test1/assets/97661137/e50c48ba-83b6-401f-a723-1dbae5e5ac2f)
+![image](https://github.com/chandika-git/test1/assets/97661137/2d80b732-1fd9-4799-a8c3-3118f0488b39)
+![image](https://github.com/chandika-git/test1/assets/97661137/9632558d-1345-4220-8822-2ef2d489b3e3)
+![image](https://github.com/chandika-git/test1/assets/97661137/2f6a9f82-d07d-4840-882a-742f5935175d)
