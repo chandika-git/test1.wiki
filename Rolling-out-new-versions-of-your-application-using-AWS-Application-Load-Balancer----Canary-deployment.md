@@ -112,7 +112,7 @@ Click on Create launch configuration
 Note : Launch configuration is deprecated, hence AWS suggest to use Launch template instead.
 
 
-# Create Auto Scaling Group (app-version1-asg)
+# Step 2 : Create Auto Scaling Group (app-version1-asg)
 
 To create AutoScalingGroup,
 
@@ -192,7 +192,7 @@ Instance management section shows the instances that are managed by the AutoScal
 
 
 
-# Create Target group (app-version1-tg)
+# Step 3 : Create Target group (app-version1-tg)
 
 A Target group tells a load balancer where to direct traffic to : EC2 instances, fixed IP addresses; or AWS Lambda functions, amongst others.
 
@@ -244,7 +244,7 @@ Click on Create Target Group. A Target Group with name "app-version1-tg" will be
 ![image](https://github.com/chandika-git/test1/assets/97661137/67018803-b7c0-4e36-8002-b11e4bbb43c0)
 
 
-# Attach Auto Scaling Group to Target Group
+# Step 4 : Attach Auto Scaling Group to Target Group
 
 In the EC2 management console, Click on Auto scaling Group. Select the Auto scaling Group "app-version1-asg" >> Edit
 
@@ -262,7 +262,7 @@ Now the Instances created by the Auto scaling Group are added to the Target Grou
 ![image](https://github.com/chandika-git/test1/assets/97661137/7bce6bc4-bee7-43f3-a276-47a584f2e080)
 
 
-# Create Application Load balancer (app-alb)
+# Step 5 : Create Application Load balancer (app-alb)
  
 In the EC2 management console, Click on Load Balancer >> Create Load Balancer >> Application Load Balancer >> Create
 
@@ -304,8 +304,16 @@ Now Click on Create Load Balancer.
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/a78c2283-2386-4916-8e97-97f1d84ddb99)
 
-Add HTTP listener to redirect to HTTPS
+## Step 5(1) : Add HTTP listener to redirect to HTTPS
 
+Another listener for HTTP(80) is added to ensure the requests that comes with HTTP protocol are also served properly.
+
+EC2 >> Load Balancer >> Select the load balancer "app-alb" >> Under Listeners tab >> Add Listener
+
+Protocol : HTTP
+Port : 80
+Default action : Redirect to HTTPS : 443
+Click on Add
 
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/761a42a3-8996-4925-85b6-d64d8854bd24)
@@ -316,18 +324,19 @@ Add HTTP listener to redirect to HTTPS
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/28bf4dcc-fc80-4eaa-bbb5-ddfcd5cc4e97)
 
-Point my domain to ALB endpoint in route 53
 
-![image](https://github.com/chandika-git/test1/assets/97661137/0b16ee5c-3b2c-4914-82da-02ef205a213e)
-![image](https://github.com/chandika-git/test1/assets/97661137/0822612a-8f6b-4fa2-a7da-ca0e06cad3a7)
-![image](https://github.com/chandika-git/test1/assets/97661137/0db8327a-3f10-4722-93a6-cb0f1cc01584)
-![image](https://github.com/chandika-git/test1/assets/97661137/40d6faca-692e-4a78-bc9c-8b9edf11c396)
-![image](https://github.com/chandika-git/test1/assets/97661137/af1ff66b-0ce4-4f5a-b04a-c6aa2f6d23a8)
+# Step 6 : Forwarding traffic to target group 1 (app-version1-tg) using ALB rules
 
+EC2 >> Load Balancer >> Select the load balancer "app-alb" >> Under Listeners tab >> Select the Listener "HTTPS:443" >> Actions >> Manage rules 
 
+Click on + icon to add rules, Click on pencil icon to edit existing rules
 
+To add a new rule, Click on **Insert Rule**
 
-# Forwarding traffic to target group 1 (app-version1-tg) using ALB rules
+Add condition >>  Select "Host header" >> Host header : shopping.chandika.tech
+Add action >> Select "Forward to" >> Select target group "app-version1-tg"
+
+Click on Tick to save the rule >> Click on Save
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/210b817e-4902-4efd-a3ed-d71576813070)
 
@@ -341,18 +350,55 @@ Point my domain to ALB endpoint in route 53
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/f66fb518-db38-423d-9169-8e7957561c00)
 
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/985eac7b-0c9e-49fb-a7bf-3a4c6d45ae93)
+
+
+The requests come with shopping.chandika.tech host header would be subjected to the first rule which forwards the request to the target group containing the version1 application serving instances
+
+All other requests (not containing shopping.chandika.tech host header) would be subjected to the "default action" rule(second rule in the pic). By default, it is also set to redirect to app-version1-tg. We will edit it to return fixed responses as "Site not found". 
+
+Click on pencil icon straight to default action rule
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/cb61e200-633f-4d35-8f42-99edd689128e)
 
+IF (all match) :  Requests otherwise not routed
+Forward To : delete the current rule 
+
+Click on Add action >> Return Fixed Response
+
+Response code :503
+Content-Type :text/html 
+Response body : <p>Site Not Found</p>
+
+Click on the Tick
+
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/92977c91-754b-4a00-a980-f1c08848d008)
+
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/ca904d83-7a7f-4c29-8a74-36ef876188e3)
+
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/8efdecd4-0237-4724-8ad3-ebe225be9825)
+
+
+Default rule was successfully updated.
+
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/d48885ab-7481-4f1c-9985-d7cf1ad05fd3)
 
 
+
+
+
+# Step 7 : Pointing my domain "shopping.chandika.tech" to ALB endpoint in route 53
+
+![image](https://github.com/chandika-git/test1/assets/97661137/0b16ee5c-3b2c-4914-82da-02ef205a213e)
+![image](https://github.com/chandika-git/test1/assets/97661137/0822612a-8f6b-4fa2-a7da-ca0e06cad3a7)
+![image](https://github.com/chandika-git/test1/assets/97661137/0db8327a-3f10-4722-93a6-cb0f1cc01584)
+![image](https://github.com/chandika-git/test1/assets/97661137/40d6faca-692e-4a78-bc9c-8b9edf11c396)
+![image](https://github.com/chandika-git/test1/assets/97661137/af1ff66b-0ce4-4f5a-b04a-c6aa2f6d23a8)
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/190b9a67-1377-4651-8841-e096fc786cbe)
 
