@@ -64,6 +64,15 @@ _Launch configuration_ is a template contains the configuration and specificatio
 
 # Create Launch configuration (app-version1-lc)
 
+EC2 >> Auto Scaling groups >> Create Auto Scaling group
+
+![image](https://github.com/chandika-git/test1/assets/97661137/20b23d02-ebdb-48de-a187-514164c7bd2f)
+
+![image](https://github.com/chandika-git/test1/assets/97661137/12605aa6-0540-41f9-918b-123a97aed23c)
+
+
+Note : Launch configuration has become a deprecated one, hence AWS suggest to use Launch template instead.
+
 
 # Create Auto Scaling Group (app-version1-asg)
 
