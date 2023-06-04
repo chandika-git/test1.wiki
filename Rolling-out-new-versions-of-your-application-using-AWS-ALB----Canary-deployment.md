@@ -55,7 +55,7 @@ _Application Load balancer_ is used to route the requests to a specific target g
 
 _Target group_ is a group of servers/instances which process and serves the request back to Application Load balancer
 
-_Auto scaling group_ is used to automatically provision new instances so as to handle the peak requests. To what limit Auto scaling group could create new instances is defined in min, max and desired capacity. By using scaling policies of Auto scaling group, we can set to provision new instances based on resource utilization metrics (dynamic scaling policies)
+_Auto scaling group_ is used to automatically provision new instances so as to handle the peak requests. To what limit Auto scaling group could create new instances is defined in min, max and desired capacity. By using scaling policies of Auto scaling group, we can set to provision new instances based on resource utilization metrics (dynamic scaling policies). It is attached to target group so that the new instances created by Auto scaling group would be attached to the corresponding target group. And so, application load balancer would start to send requests to the new instance which is recently attached to the target group by the Auto scaling group
 
 _Launch configuration_ is a template contains the configuration and specification of an instance which Auto scaling group use to provision new instances
 
