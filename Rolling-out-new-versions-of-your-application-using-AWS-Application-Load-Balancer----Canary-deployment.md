@@ -453,7 +453,7 @@ Calling https://shopping.chandika.tech is working fine
 
 Rolling out App's New version. Application with new features has to be deployed in another target groups
 
-# Step : 8 Create Launch configuration (app-version2-lc)
+# Step 8 : Create Launch configuration (app-version2-lc)
 
 **EC2 >> Auto Scaling groups >> Create Auto Scaling group **
 
